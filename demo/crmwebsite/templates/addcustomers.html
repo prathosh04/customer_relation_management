@@ -1,0 +1,73 @@
+<!-- cmr/templates/add_customers.html -->
+{% extends 'base.html' %}
+{% block content %}
+<centre>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(255, 254, 254, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4be92c;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Add Customers</h1>
+    </header>
+    <div class="container">
+        <h1>Add Customer</h1>
+
+  <form method="post" action="{% url 'addcustomers' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="button-container">
+      <button type="submit">Submit</button>
+      <a href="{% url 'mainpage' %}" ><button type="button">Back to page</button></a>
+        </form>
+    </div>
+</body>
+</centre>
+</html>
+{% endblock %} 

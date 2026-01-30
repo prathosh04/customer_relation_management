@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block content %}
+  
+<centre>
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Call Entry</title>
+  
+      <style>
+          body {
+              font-family: Arial, sans-serif;
+              background-color: #f4f4f4;
+              margin: 0;
+              padding: 0;
+          }
+  
+          .container {
+              width: 80%;
+              margin: auto;
+              overflow: hidden;
+          }
+  
+          header {
+              background: #3c3b3b;
+              color: white;
+              padding-top: 30px;
+              min-height: 70px;
+    
+          }
+  
+          header a {
+              color: white;
+              text-decoration: none;
+              text-transform: uppercase;
+              font-size: 16px;
+          }
+  
+          header ul {
+              padding: 0;
+              margin: 0;
+              list-style: none;
+              overflow: hidden;
+          }
+  
+          header #branding {
+              float: left;
+          }
+  
+          header #branding h1 {
+              margin: 0;
+          }
+  
+          header .highlight, header a:hover {
+              color: white;
+          }
+  
+          header a#login {
+              float: right;
+              background: white;
+              color: white;
+              padding: 10px 20px;
+              border-radius: 4px;
+              margin-top: 20px;
+          }
+  
+          header form {
+              float: left;
+              margin-top: 20px;
+              margin-left: 20px;
+          }
+  
+          header input[type="text"] {
+              padding: 5px;
+              margin-top: 10px;
+              margin-left: 20px;
+              border: none;
+              height: 30px;
+              width: 300px;
+          }
+  
+          header #branding img {
+              width: 200px;
+              height: 200px;
+              margin-top: 10px;
+              border-radius: 50%;
+          }
+  
+    
+          header a:hover {
+              color: #ffffff;
+          }
+  
+          main {
+              padding: 0 20px;
+          }
+  
+          .call-entry-form {
+              background: #f8f8f8;
+              padding: 20px;
+              border-radius: 5px;
+              box-shadow: 0 0 10px rgba(248, 248, 248, 0.1);
+              margin-top: 20px;
+          }
+  
+          .call-entry-form label {
+              display: block;
+              margin-bottom: 8px;
+          }
+  
+          .call-entry-form input,
+          .call-entry-form select,
+          .call-entry-form textarea {
+              width: 100%;
+              padding: 10px;
+              margin-bottom: 15px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              box-sizing: border-box;
+          }
+  
+          .call-entry-form button {
+              background-color: #27d524;
+              color: #fff;
+              padding: 10px 15px;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+          }
+  
+          .call-entry-form button:hover {
+              background-color: #333;
+          }
+      </style>
+  </head>
+  
+  <body>
+      <header>
+          <div class="container">
+              <div id="branding">
+                  <h1><span class="highlight"><centre>Call</span> Entry</centre></h1>
+                  <br>
+                
+              </div>
+          </div>
+      </header>
+  
+      <main>
+          <div class="container">
+              <div class="call-entry-form">
+                  <h2>Call Entry Form</h2>
+                  <form method="post" action="{% url 'callentry' %}">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    
+                    <div class="button-container">
+                      <button type="submit">Submit</button>
+                      <a href="{% url 'mainpage' %}" class="btn btn-secondary"><button type="button">Back to Page</button></a>
+                    </div>
+                
+                  </form>
+              </div>
+          </div>
+      </main>
+  </body>
+  </centre>
+</html>
+{% endblock %} 

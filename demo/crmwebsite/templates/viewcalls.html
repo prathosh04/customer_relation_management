@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<centre>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Calls</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .container {
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 200px;
+        }
+
+        input[type="submit"] {
+            padding: 8px;
+            background-color: #4caf50;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2196F3;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #4be92c;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>View Calls</h1>
+    </header>
+
+    <form method="GET" action="{% url 'viewcalls' %}">
+        <label for="phone_number">Search by Phone Number:</label>
+        <input type="text" name="phone_number" id="phone_number">
+        <button type="submit">Search</button>
+        <a href="{% url 'mainpage' %}"><button type="button">Back to Page</button></a>
+    </form>
+    
+
+<!-- Display Data Table -->
+<table border="1">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Call Type</th>
+            <th>Remarks</th>
+            <th>Date</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+
+
+
+    <tbody>
+        {% for callentry in callentries %}
+            <tr>
+                <td>{{ callentry.cust.cust_name }}</td>
+                <td>{{ callentry.product }}</td>
+                <td>{{ callentry.get_call_type_display }}</td>
+                <td>{{ callentry.remarks }}</td>
+                <td>{{ callentry.date }}</td>
+                <td>{{ callentry.phone}}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+
+
+</table>
+
+</body>
+</html>
+
+</centre>
+{% endblock %}

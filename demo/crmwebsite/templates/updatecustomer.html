@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<centre>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Customer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+
+        section {
+            margin: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 20px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            color: #4caf50;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Update Customer Information</h1>
+    </header>
+
+    <section>
+        <form method="post" action="{% url 'updatecustomer' customer.id %}">
+            {% csrf_token %}
+            <h2>Customer Details</h2>
+
+            <label for="cust_name">Customer Name:</label>
+            <input type="text" id="cust_name" name="cust_name" value="{{ customer.cust_name }}" required>
+
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" name="phone" value="{{ customer.phone }}" required>
+
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" required>{{ customer.address }}</textarea>
+            <label for="cust_category">Customer category:</label>
+                      <select name="cust_category" id="cust_category">
+                          <option value="New">New</option>
+                          <option value="Existing">Existing</option>
+                          <option value="Prime">Prime</option>
+                          <option value="Frequent">Frequent</option>
+                          <!-- Add options dynamically or from database -->
+                      </select>
+                      <br>
+                      <br>
+            <button type="submit">Update Customer</button>
+        </form>
+
+        <br>
+
+        <a href="{% url 'viewcustomers' %}"><button typr="button"> Back to Customers</button></a>
+    </section>
+</body>
+</html>
+</centre>
+{% endblock %}
